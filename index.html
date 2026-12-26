@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Asaan Digital: Free Urdu and English tools for everyday digital tasks.">
+<title>Asaan Digital | آسان ڈیجیٹل</title>
+<style>
+:root{--navy:#173b55;--blue:#2563eb;--bg:#f4f7fb;--ink:#182230;--muted:#64748b;--card:#fff;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Arabic",sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#173b55,#2563a5);color:white;padding:24px 16px 34px}
+.wrap{max-width:980px;margin:auto;padding:0 16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:800}.tag{opacity:.9;font-size:13px}
+button,.btn{border:0;border-radius:12px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+.lang{background:white;color:var(--navy)}h1{font-size:clamp(27px,5vw,42px);margin:24px 0 4px}header p{margin:0;opacity:.9}
+main{padding:24px 0 50px}.intro{margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #0f172a08}
+.card h2{font-size:19px;margin:0 0 8px}.muted{color:var(--muted);font-size:14px}
+textarea,input{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;font:inherit;background:white;color:var(--ink);margin:7px 0}
+textarea{min-height:110px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.secondary{background:#e8eef7;color:var(--navy)}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;padding:10px;border-radius:10px;min-height:36px;margin-top:10px}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
+[dir="ltr"] .top,[dir="ltr"] .actions{direction:ltr}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div><div class="brand">Asaan Digital | آسان ڈیجیٹل</div><div class="tag" id="tag">روزمرہ ڈیجیٹل کام، آسان طریقے سے</div></div><button class="lang" id="langBtn">English</button></div>
+  <h1 id="hero">آپ کے روزمرہ ڈیجیٹل کاموں کا آسان حل</h1>
+  <p id="sub">مفت اردو اور انگلش ٹولز، ایک ہی جگہ۔</p>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro"><h2 id="toolsTitle">مفت آن لائن ٹولز</h2><p class="muted" id="privacy">آپ کا متن اسی براؤزر میں پروسیس ہوتا ہے، سرور پر اپلوڈ نہیں ہوتا۔</p></div>
+ <div class="grid">
+  <section class="card">
+   <h2 id="wcTitle">الفاظ اور حروف گنیں</h2><p class="muted" id="wcDesc">اپنا متن لکھیں یا پیسٹ کریں۔</p>
+   <textarea id="wordText" placeholder="یہاں اپنا متن لکھیں..."></textarea>
+   <div class="output" id="wordResult">الفاظ: 0 | حروف: 0</div>
+  </section>
+  <section class="card">
+   <h2 id="caseTitle">Text Case Converter</h2><p class="muted" id="caseDesc">انگلش متن کو بڑے یا چھوٹے حروف میں بدلیں۔</p>
+   <textarea id="caseText" placeholder="Paste English text here..."></textarea>
+   <div class="actions"><button onclick="convert('upper')" id="upperBtn">UPPERCASE</button><button class="secondary" onclick="convert('lower')" id="lowerBtn">lowercase</button><button class="secondary" onclick="convert('title')" id="titleBtn">Title Case</button></div>
+   <div class="output" id="caseResult"></div>
+  </section>
+  <section class="card">
+   <h2 id="imgTitle">تصویر کا سائز کم کریں</h2><p class="muted" id="imgDesc">تصویر منتخب کریں، کمپریسڈ فائل ڈاؤن لوڈ کریں۔ تصویر آپ کے فون میں ہی پروسیس ہوگی۔</p>
+   <input type="file" id="imageFile" accept="image/*">
+   <div class="actions"><button onclick="compress()" id="compressBtn">تصویر کمپریس کریں</button></div>
+   <div class="output" id="imageResult"></div>
+   <a id="downloadLink" class="btn" style="display:none;text-decoration:none;margin-top:10px" download="asaan-digital-compressed.jpg">Download image</a>
+  </section>
+  <section class="card">
+   <h2 id="promptTitle">مفید AI پرامپٹس</h2><p class="muted" id="promptDesc">روزمرہ کاموں کے لیے تیار پرامپٹ کاپی کریں۔</p>
+   <div class="output" id="promptText">Create a clear, professional social media post for a small local business. Use simple language, a strong headline, and a friendly call to action.</div>
+   <div class="actions"><button class="secondary" onclick="copyPrompt()" id="copyBtn">پرامپٹ کاپی کریں</button></div>
+  </section>
+ </div>
+ <p class="small" id="disclaimer" style="margin-top:18px">یہ ابتدائی مفت ورژن ہے۔ اہم دستاویزات یا حساس معلومات یہاں پیسٹ نہ کریں۔</p>
+</main>
+<footer>© <span id="year"></span> Asaan Digital · <span id="foot">مفید ڈیجیٹل سہولیات</span></footer>
+<script>
+const $=id=>document.getElementById(id); let lang='ur';
+$('year').textContent=new Date().getFullYear();
+$('wordText').addEventListener('input',()=>{let s=$('wordText').value.trim();let words=s?s.split(/\s+/u).length:0;$('wordResult').textContent=lang==='ur'?`الفاظ: ${words} | حروف: ${$('wordText').value.length}`:`Words: ${words} | Characters: ${$('wordText').value.length}`});
+function convert(type){let s=$('caseText').value;let r=type==='upper'?s.toUpperCase():type==='lower'?s.toLowerCase():s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());$('caseResult').textContent=r}
+async function compress(){let f=$('imageFile').files[0];if(!f){$('imageResult').textContent=lang==='ur'?'پہلے تصویر منتخب کریں۔':'Please choose an image first.';return}
+try{let bmp=await createImageBitmap(f);let max=1600,scale=Math.min(1,max/Math.max(bmp.width,bmp.height));let c=document.createElement('canvas');c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);let blob=await new Promise(res=>c.toBlob(res,'image/jpeg',.78));let url=URL.createObjectURL(blob);$('downloadLink').href=url;$('downloadLink').style.display='inline-block';$('imageResult').textContent=lang==='ur'?`اصل: ${(f.size/1024).toFixed(0)} KB | نئی: ${(blob.size/1024).toFixed(0)} KB`:`Original: ${(f.size/1024).toFixed(0)} KB | New: ${(blob.size/1024).toFixed(0)} KB`;bmp.close()}catch(e){$('imageResult').textContent=lang==='ur'?'اس تصویر کو پروسیس نہیں کیا جا سکا۔':'Could not process this image.'}}
+async function copyPrompt(){try{await navigator.clipboard.writeText($('promptText').textContent);$('copyBtn').textContent=lang==='ur'?'کاپی ہوگیا':'Copied'}catch(e){$('copyBtn').textContent=lang==='ur'?'متن منتخب کرکے کاپی کریں':'Select and copy the text'}}
+$('langBtn').onclick=()=>{lang=lang==='ur'?'en':'ur';document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';$('langBtn').textContent=lang==='ur'?'English':'اردو';
+const t=lang==='ur'?['روزمرہ ڈیجیٹل کام، آسان طریقے سے','آپ کے روزمرہ ڈیجیٹل کاموں کا آسان حل','مفت اردو اور انگلش ٹولز، ایک ہی جگہ۔','مفت آن لائن ٹولز','آپ کا متن اسی براؤزر میں پروسیس ہوتا ہے، سرور پر اپلوڈ نہیں ہوتا۔','الفاظ اور حروف گنیں','اپنا متن لکھیں یا پیسٹ کریں۔','یہاں اپنا متن لکھیں...','الفاظ: 0 | حروف: 0','تصویر کا سائز کم کریں','تصویر منتخب کریں، کمپریسڈ فائل ڈاؤن لوڈ کریں۔ تصویر آپ کے فون میں ہی پروسیس ہوگی۔','تصویر کمپریس کریں','مفید AI پرامپٹس','روزمرہ کاموں کے لیے تیار پرامپٹ کاپی کریں۔','پرامپٹ کاپی کریں','یہ ابتدائی مفت ورژن ہے۔ اہم دستاویزات یا حساس معلومات یہاں پیسٹ نہ کریں۔','مفید ڈیجیٹل سہولیات']:['Everyday digital tasks, made easy','A simple solution for your everyday digital tasks','Free Urdu and English tools in one place.','Free online tools','Your text is processed in this browser, not uploaded to a server.','Word and character counter','Type or paste your text.','Type your text here...','Words: 0 | Characters: 0','Compress an image','Choose an image and download a compressed copy. Processing stays on your device.','Compress image','Useful AI prompts','Copy a ready-made prompt for everyday tasks.','Copy prompt','This is an early free version. Do not paste sensitive or confidential information.','Useful digital tools'];
+['tag','hero','sub','toolsTitle','privacy','wcTitle','wcDesc','wordText','wordResult','imgTitle','imgDesc','compressBtn','promptTitle','promptDesc','copyBtn','disclaimer','foot'].forEach((id,i)=>$(id).textContent=t[i]);$('caseTitle').textContent='Text Case Converter';$('caseDesc').textContent='Convert English text to uppercase, lowercase or title case.';$('upperBtn').textContent='UPPERCASE';$('lowerBtn').textContent='lowercase';$('titleBtn').textContent='Title Case';$('downloadLink').textContent=lang==='ur'?'تصویر ڈاؤن لوڈ کریں':'Download image';$('wordText').placeholder=lang==='ur'?'یہاں اپنا متن لکھیں...':'Type your text here...';$('wordText').dispatchEvent(new Event('input'));};
+</script>
+</body></html>

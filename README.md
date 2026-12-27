@@ -1,26 +1,19 @@
-# Asaan Digital | آسان ڈیجیٹل
+# Asaan Digital Version 2
 
-A mobile-friendly Urdu/English starter platform with 20 browser-based utilities.
+Responsive static website prototype with separate Home, Tools, Categories, Premium, About, Contact and individual tool views.
 
 ## Included
-- Text: word counter, case converter, extra-space cleaner, text reverser, reading-time calculator
-- Images: image compressor and resizer
-- Calculators: age, percentage, discount and length converter
-- Education: grade calculator and study planner
-- Business: invoice summary and profit calculator
-- Social: caption helper and bio idea generator
-- Developer: JSON formatter and color picker
-- AI: prompt starter library
-- Search, category filters, About section and Contact section
+- 24 browser-based utilities across text, calculators, images, students, business, developer, creator and everyday categories
+- Responsive navigation, search, category filters and dark mode
+- Image compression/resizing, JSON formatting, password generation, calculators and text tools
+- Contact form prepares an email to asaandigital.tools@gmail.com using mailto
 
-## Owner & Founder
-Muhammad Zain ul Abideen
+## Important limitations
+- Premium is a coming-soon presentation only. Login, paid checkout, subscriptions, database and member accounts are NOT active.
+- Contact form opens the visitor's email app; it does not automatically send submissions.
+- AI tools are starter idea helpers, not connected to an AI API.
+- This is a prototype. Test all tools on mobile and desktop before replacing the current live site.
+- For a commercial business, choose hosting whose terms explicitly permit commercial use. Treat GitHub Pages as a demo/project deployment.
 
-## Business contact
-asaandigital.tools@gmail.com
-
-## Contact form limitation
-The starter form opens the visitor's email application with a prefilled message. The visitor must press Send. Direct form-to-inbox delivery requires a trusted form provider or a secure backend and its setup/verification.
-
-## Before public launch
-Test on Android Chrome and desktop browsers. Check every tool, image download, language toggle and contact flow. Do not enter sensitive or confidential information.
+## Publish
+Upload `index.html` to the root of the chosen static-hosting project. Keep the current live version until this one is fully tested.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zainjani6218-code.github.io/asaan-digital/sitemap.xml

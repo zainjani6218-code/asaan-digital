@@ -1,30 +1,29 @@
-# Asaan Digital Tools V12 – Multi-Page Edition
+# Asaan Digital Tools V12.2 — Multi-Page Edition
 
-This package restructures the supplied V12 source into a lightweight homepage and 24 dedicated, crawlable tool pages while retaining the V12 visual design and tool implementations.
+This is the source-corrected multi-page package recovered from the saved V12/V12.1 project files. It keeps the existing dark/gold visual theme and 24 individual tool pages.
 
 ## Main files
-- `index.html` – homepage and tool directory
-- `tools/` – 24 individual tool pages, each with its own title, description, canonical URL, structured data and server-rendered SEO copy
-- `assets/css/site.css` – shared visual system
-- `assets/css/hero-image.css` – embedded Founder/Hero photograph, loaded only on Home and About
-- `assets/js/home.js` – smaller homepage runtime
-- `assets/js/app.js` – full tool runtime, loaded on tool pages
-- `about.html`, `contact.html`, `faq.html`, `privacy.html`, `terms.html`
-- `favicon.svg`, `googlee2f3d6f2f1bfcd4e.html`, `sitemap.xml`, `robots.txt`
-- `BUILD_QA_REPORT.txt` – build checks and unverified live tests
+- `index.html` — homepage, homepage-wide search, category cards and navigation
+- `tools/` — 24 dedicated tool pages with individual SEO metadata and guides
+- `assets/css/site.css` — shared visual styles, responsive header, ticker and footer
+- `assets/css/hero-image.css` — founder/hero image styling and embedded image data
+- `assets/js/home.js` — homepage runtime, website-wide search, navigation, authentication UI and directory/category view
+- `assets/js/app.js` — tool-page runtime, 24 tool forms/handlers, lazy-loaded dependencies, account and usage UI
+- `about.html`, `contact.html`, `faq.html`, `privacy.html`, `terms.html` — information pages
+- `favicon.svg`, `googlee2f3d6f2f1bfcd4e.html`, `robots.txt`, `sitemap.xml`
+- `BUILD_QA_REPORT.txt` — source audit, static checks and unverified items
 
-## Performance changes
-- The homepage no longer loads QR, PDF, DOCX or OCR libraries.
-- Tool dependencies are loaded only on the page that needs them.
-- The homepage has a smaller runtime than individual tool pages.
-- The large embedded hero photograph is separated from the CSS used by tool pages.
+## V12.2 source fixes
+- Removed the All Tools directory search box; category filters remain. Homepage website-wide search remains.
+- Kept Login visible in the mobile header and retained its person icon after sign-in.
+- Fixed PDF Compressor's missing PDF.js dependency.
+- Corrected Age Calculator local-date parsing and added validation to Percentage, Discount and Invoice Total calculators.
+- Corrected Terms and Privacy links on all 24 tool pages.
+- Extended gold email styling to both footer layouts.
+- Preserved the existing dark/gold theme, homepage categories/ticker and founder portrait/name.
 
 ## Deployment
-Upload the package contents to the repository root, preserving the `tools/` and `assets/` folders. Do not delete existing repository files that are not included in this package unless their replacement is present. Then test the live HTTPS site, Firebase sign-in, every tool, and the sitemap before considering the release production-ready.
+Upload the package contents to the GitHub repository root, preserving `tools/` and `assets/`. Keep a backup of the current repository first. Then test the live site on a phone and desktop, test each tool with representative files, and verify Firebase separately.
 
 ## Important limitations
-- Firebase project configuration is carried forward from V12. Live email/password and Google sign-in have not been authenticated in this build environment.
-- Firestore security rules are not published or changed by this package.
-- Premium checkout and subscription activation are not enabled.
-- Background removal/changing may download a large AI model on first use.
-- A sitemap does not guarantee indexing or ranking.
+Static source checks do not prove successful browser execution. Firebase authentication and Firestore behavior, external libraries, real sample-file processing, AI model inference, Formspree delivery and live GitHub Pages deployment still require real-world testing. Firestore Rules have not been published or changed. Daily quota enforcement is not tamper-proof without a trusted backend. Premium payments and payouts are not integrated; no payments are being collected.

@@ -37,35 +37,25 @@ function observeReveal(root=document){root.querySelectorAll('.reveal-item:not(.i
 const popular=['qr','imgcompress','pdfmerge','jpgpdf','wordcounter','wordpdf','zakat','pdfcompress'];
 function toolUrl(t){const slug=TOOL_SLUGS[t.id];return (location.pathname.includes('/tools/')?'':'tools/')+slug+'.html'}
 function card(t){return `<a class="tool-card reveal-item" href="${toolUrl(t)}"><div class="tool-card-title"><span class="tool-icon">${t.icon}</span><h3>${t.name}</h3></div><p>${t.desc}</p><small class="tool-status-working">● WORKING</small><span class="tool-open-label">Open tool →</span></a>`}
-const popularGrid=$('#popularGrid');if(popularGrid)popularGrid.innerHTML=popular.map(id=>card(tools.find(t=>t.id===id))).join('');
+const popularGrid=$('#popularGrid');if(popularGrid)popularGrid.remove();
 const homeBlogGrid=$('#homeBlogGrid');if(homeBlogGrid)homeBlogGrid.innerHTML=tools.slice(0,6).map(t=>{const a=seoContent[t.id];return `<a class="blog-card" href="#article/${t.id}"><span class="blog-tag">${t.cat}</span><h3>${a.articleTitle}</h3><p>${a.articleIntro}</p><span>Read guide →</span></a>`}).join('')+`<a class="blog-card" href="#blog"><span class="blog-tag">ALL GUIDES</span><h3>Explore all tool guides</h3><p>Browse practical articles for all 24 tools.</p><span>View all articles →</span></a>`;
-const homeToolOverview=$('#homeToolOverview');if(homeToolOverview)homeToolOverview.innerHTML=tools.map(t=>{const a=seoContent[t.id];return `<a class="blog-card" href="${toolUrl(t)}"><span class="blog-tag">${t.cat}</span><h3>${t.icon} ${t.name}</h3><p>${a.what}</p><span>Open tool →</span></a>`}).join('');
+const homeToolOverview=$('#homeToolOverview');if(homeToolOverview)homeToolOverview.closest('section')?.remove();
 const home=$('#homePage'),content=$('#contentPage'),pc=$('#pageContent');
 function grid(list){return `<div class="tool-grid">${list.map(card).join('')}</div>`}
 function heading(k,t,p){return `<div class="eyebrow">${k}</div><h1 class="page-title">${t}</h1><p class="sub">${p}</p>`}
 function pageShell(inner){home.style.display='none';content.classList.add('active');pc.innerHTML=inner;observeReveal(pc);window.scrollTo(0,0);$('#mobileMenu').classList.remove('open');$('#menuBtn')?.setAttribute('aria-expanded','false')}
 function showHome(){home.style.display='block';content.classList.remove('active');window.scrollTo(0,0);$('#mobileMenu').classList.remove('open');$('#menuBtn')?.setAttribute('aria-expanded','false')}
+let directoryState={filter:'All'};
 function renderDirectory(){
- const filter=directoryState.filter,query=directoryState.query.trim().toLowerCase();
- const aliases={'image':'image photo picture background resize compress convert','images':'image photo picture background resize compress convert','pdf':'pdf document merge compress word','documents':'pdf document merge compress word','qr':'qr code sharing link','calculator':'calculator percentage discount age zakat invoice'};
- const qTerms=(query+' '+(aliases[query]||'')).trim();
- const list=tools.filter(t=>{
-  const categoryOK=filter==='All'||t.cat===filter;
-  const seo=seoContent[t.id]||{};
-  const text=[t.name,t.desc,t.cat,seo.what,seo.how,seo.benefits,seo.articleTitle,seo.articleIntro].join(' ').toLowerCase();
-  const words=qTerms.split(/\s+/).filter(Boolean);
-  const searchOK=!query||(query==='image'||query==='images'?t.cat==='Image Tools':query==='pdf'||query==='pdfs'?t.cat==='PDF Tools':words.some(w=>text.includes(w)));
-  return categoryOK&&searchOK;
- });
+ const filter=directoryState.filter;
+ const list=tools.filter(t=>filter==='All'||t.cat===filter);
  const gridEl=$('#directoryGrid');
  if(gridEl)gridEl.innerHTML=list.length?grid(list):'<div class="no-tools-found">Koi tool nahi mila. Try another word or choose All.</div>';
  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
 }
 function directory(filter='All'){
- directoryState={filter,query:''};
- pageShell(heading('THE TOOL DIRECTORY','All tools, one workspace','Explore 24 practical online tools. Each tool includes its own SEO-friendly guide explaining what it does, how to use it and its benefits.')+`<div class="field"><input id="dirSearch" placeholder="Search all tools by name, category or task..." aria-label="Search tools"></div><div class="filters">${['All','PDF Tools','Image Tools','Study Tools','QR & Sharing','SEO Tools','Calculators','Business Tools','Pakistan Tools','Text Tools','Developer Tools','Security Tools'].map(x=>`<button class="filter ${x===filter?'active':''}" data-filter="${x}" type="button">${x}</button>`).join('')}</div><div id="directoryGrid"></div>`);
- $('#dirSearch').value=directoryState.query;
- $('#dirSearch').addEventListener('input',e=>{directoryState.query=e.target.value;renderDirectory()});
+ directoryState={filter};
+ pageShell(heading('THE TOOL DIRECTORY','All tools, one workspace','Explore all 24 practical online tools. Choose a category to view the tools available in it.')+`<div class="filters">${['All','PDF Tools','Image Tools','Study Tools','QR & Sharing','SEO Tools','Calculators','Business Tools','Pakistan Tools','Text Tools','Developer Tools','Security Tools'].map(x=>`<button class="filter ${x===filter?'active':''}" data-filter="${x}" type="button">${x}</button>`).join('')}</div><div id="directoryGrid"></div>`);
  document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{directoryState.filter=b.dataset.filter;renderDirectory()}));
  renderDirectory();observeReveal($('#directoryGrid'));
 }
@@ -109,7 +99,7 @@ function closeAuth(){authModal.classList.remove('open');authModal.setAttribute('
 $('#authOpen')?.addEventListener('click',()=>openAuth());$('#authClose')?.addEventListener('click',closeAuth);authModal?.addEventListener('click',e=>{if(e.target===authModal)closeAuth()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&authModal.classList.contains('open'))closeAuth()});
 $('#showSignup')?.addEventListener('click',()=>showAuthView('signupView'));$('#showLogin')?.addEventListener('click',()=>showAuthView('loginView'));$('#resetBack')?.addEventListener('click',()=>showAuthView('loginView'));$('#forgotPassword')?.addEventListener('click',()=>{const email=$('#loginEmail').value.trim();$('#resetEmail').value=email;showAuthView('resetView')});
 document.querySelectorAll('[data-toggle-password]').forEach(btn=>btn.addEventListener('click',()=>{const input=$('#'+btn.dataset.togglePassword);if(!input)return;const reveal=input.type==='password';input.type=reveal?'text':'password';btn.textContent=reveal?'Hide':'Show';btn.setAttribute('aria-label',reveal?'Hide password':'Show password')}));
-function updateAccountUI(user){currentUser=user||null;const trigger=$('#authOpen');if(trigger)trigger.textContent=user?(user.displayName?user.displayName.split(' ')[0]:'My Account'):'♙ Login';const ownerLink=$('#ownerDashboardLink');if(ownerLink)ownerLink.style.display=user&&user.emailVerified&&(user.email||'').toLowerCase()==='asaandigital.tools@gmail.com'?'block':'none';if(user){$('#accountName').textContent=user.displayName||'Asaan Digital member';$('#accountEmail').textContent=user.email||'';$('#verifyStatus').innerHTML=user.emailVerified?'✓ Email verified': 'Email not verified. Check your inbox for the verification link.';$('#resendVerify').style.display=user.emailVerified?'none':'inline-block';}if(authModal?.classList.contains('open')){['loginView','signupView','resetView','accountView'].forEach(id=>$('#'+id)?.classList.toggle('hidden',id!==(user?'accountView':'loginView')))}}
+function updateAccountUI(user){currentUser=user||null;const trigger=$('#authOpen');if(trigger)trigger.innerHTML=user?'<span class="login-icon" aria-hidden="true">♙</span><span>'+(user.displayName?escapeHtml(user.displayName.split(' ')[0]):'My Account')+'</span>':'<span class="login-icon" aria-hidden="true">♙</span><span>Login</span>';const ownerLink=$('#ownerDashboardLink');if(ownerLink)ownerLink.style.display=user&&user.emailVerified&&(user.email||'').toLowerCase()==='asaandigital.tools@gmail.com'?'block':'none';if(user){$('#accountName').textContent=user.displayName||'Asaan Digital member';$('#accountEmail').textContent=user.email||'';$('#verifyStatus').innerHTML=user.emailVerified?'✓ Email verified': 'Email not verified. Check your inbox for the verification link.';$('#resendVerify').style.display=user.emailVerified?'none':'inline-block';}if(authModal?.classList.contains('open')){['loginView','signupView','resetView','accountView'].forEach(id=>$('#'+id)?.classList.toggle('hidden',id!==(user?'accountView':'loginView')))}}
 async function syncUserProfile(user){
  if(!user||!db)return;
  try{const ref=db.collection('users').doc(user.uid),snap=await ref.get();const base={displayName:user.displayName||'',email:user.email||'',lastActiveAt:firebase.firestore.FieldValue.serverTimestamp()};if(!snap.exists)base.createdAt=firebase.firestore.FieldValue.serverTimestamp();await ref.set(base,{merge:true});}catch(e){console.warn('User profile metrics sync unavailable:',e)}
@@ -206,6 +196,6 @@ function renderSiteSearch(query){
  box.classList.add('open');
 }
 $('#homeSearch')?.addEventListener('input',e=>renderSiteSearch(e.target.value));
-if($('#homeSearchBtn'))$('#homeSearchBtn').onclick=()=>{const q=$('#homeSearch').value.trim();if(!q){location.hash='#tools';return;}renderSiteSearch(q);const first=$('#homeSearchResults a');if(first)location.hash=first.getAttribute('href');else{location.hash='#tools';setTimeout(()=>{const s=$('#dirSearch');if(s){s.value=q;s.dispatchEvent(new Event('input'))}},50)}};
+if($('#homeSearchBtn'))$('#homeSearchBtn').onclick=()=>{const q=$('#homeSearch').value.trim();if(!q){location.hash='#tools';return;}renderSiteSearch(q);const first=$('#homeSearchResults a');if(first)location.hash=first.getAttribute('href');else{location.hash='#tools';}};
 $('#homeSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#homeSearchBtn').click()}if(e.key==='Escape')$('#homeSearchResults').classList.remove('open')});
 document.addEventListener('click',e=>{if(!e.target.closest('.hero-search')&&!e.target.closest('#homeSearchResults'))$('#homeSearchResults')?.classList.remove('open')});observeReveal(document);route();

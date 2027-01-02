@@ -274,3 +274,18 @@ body.light-theme .founder-mini span,body.light-theme .founder-profile p{color:#5
 .founder-role{display:inline-block;margin-top:8px;padding:6px 10px;border:1px solid #d6ad5877;border-radius:999px;color:#f3c66d!important;font-size:10px;font-weight:900;letter-spacing:1px;}
 .home-seo-copy p,.seo-copy p{line-height:1.65!important;margin:8px 0!important;}
 @media(max-width:700px){.ticker-track{padding:9px 0!important;gap:18px!important}.ticker-track span{font-size:9px!important}.founder-profile .founder-avatar.founder-portrait{width:92px!important;height:120px!important;flex-basis:92px!important}.auth-trigger{padding:8px 10px!important}}
+
+
+/* V12.3 category filter refinement */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:13px 16px;margin:24px 0 28px;padding:4px 0 12px;}
+.filters .filter{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 17px;border:1px solid rgba(153,174,221,.24);border-radius:15px;background:linear-gradient(145deg,rgba(22,39,75,.86),rgba(13,24,49,.88));color:#eaf0ff;font-size:14px;font-weight:800;letter-spacing:.1px;cursor:pointer;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;}
+.filters .filter-icon{font-size:17px;line-height:1;filter:drop-shadow(0 0 5px rgba(114,103,255,.28));}
+.filters .filter-underline{position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:5px;background:linear-gradient(90deg,#8b5cf6,#27c5ef,#e8bd62);transform:scaleX(0);transform-origin:left;transition:transform .28s ease;box-shadow:0 0 10px rgba(87,170,255,.45);}
+.filters .filter:hover{transform:translateY(-2px);border-color:rgba(216,177,91,.65);box-shadow:0 8px 20px rgba(0,0,0,.2);}
+.filters .filter:hover .filter-underline,.filters .filter.active .filter-underline{transform:scaleX(1);}
+.filters .filter.active{background:linear-gradient(120deg,#7354e8,#267dd9);border-color:#b4a2ff;color:#fff;box-shadow:0 8px 22px rgba(88,91,220,.25);}
+.filters .filter:focus-visible{outline:2px solid #f0c66b;outline-offset:3px;}
+@media(max-width:600px){.filters{gap:11px 10px;margin:20px 0 24px}.filters .filter{min-height:45px;padding:10px 13px;font-size:13px;border-radius:14px}.filters .filter-icon{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.filters .filter,.filters .filter-underline{transition:none!important}}
+
+.directory-intro{font-weight:800!important}
